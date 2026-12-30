@@ -123,8 +123,11 @@
             const item = await getLostItemById(itemId);
 
             // 落とし物情報を画面に表示
-            document.getElementById("item-name").textContent =
-                item.item_name;
+            console.log("取得した落とし物データ:", item);
+console.log("落とし物の名前:", item.item_name);
+
+document.getElementById("item-name").textContent =
+    item.item_name || "名前が登録されていません";
 
             document.getElementById("item-place").textContent =
                 item.found_location;
