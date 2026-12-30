@@ -1,14 +1,11 @@
 import { getCurrentUser, signOut } from "./auth.js";
 
-// ページが表示される前にログイン状態を確認
-document.documentElement.style.visibility = "hidden";
-
+// ログイン状態を確認
 const user = await getCurrentUser();
 
+// 未ログインの場合は、bodyにguestクラスを追加
 if (!user) {
-    window.location.replace("login.html");
-} else {
-    document.documentElement.style.visibility = "visible";
+    document.body.classList.add("guest");
 }
 
 // ログアウト処理
