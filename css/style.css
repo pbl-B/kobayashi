@@ -988,9 +988,9 @@ body {
     text-align: center;
 
     /* 未ログイン時は落とし物情報を非表示 */
-.guest .search-area,
-.guest .items-section {
-    display: none;
+body.guest .search-area,
+body.guest .items-section {
+    display: none !important;
 }
 
 /* ログイン案内 */
