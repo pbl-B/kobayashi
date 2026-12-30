@@ -1,12 +1,31 @@
-import { getCurrentUser, signOut } from "./auth.js";
+import { supabaseClient } from "./supabaseClient.js";
+import { signOut } from "./auth.js";
 
 // ログイン状態を確認
-const user = await getCurrentUser();
+const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
 
-// 未ログインの場合は、bodyにguestクラスを追加
-if (!user) {
-    document.body.classList.add("guest");
+if (error) {
+    console.error("ログイン状態の確認に失敗しました:", error);
 }
+
+const isLoggedIn = !!session?.user;
+
+// ログイン案内と落とし物情報の表示を切り替える
+const loginRequired = document.getElementById("login-required");
+const pageHeading = document.querySelector(".page-heading");
+const searchArea = document.querySelector(".search-area");
+const itemsSection = document.querySelector(".items-section");
+
+if (loginRequired) {
+    loginRequired.hidden = isLoggedIn;
+}
+
+[pageHeading, searchArea, itemsSection].forEach((element) => {
+    if (element) {
+        element.hidden = !isLoggedIn;
+    }
+});
 
 // ログアウト処理
 document.querySelectorAll(".logout-link").forEach((link) => {
