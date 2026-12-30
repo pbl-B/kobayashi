@@ -24,7 +24,7 @@
                 <p>アカウント情報を入力してください。</p>
             </div>
 
-            <form action="lostlist.html" method="get">
+            <form id="login-form">
 
                 <div class="form-group">
                     <label for="email">メールアドレス</label>
@@ -48,9 +48,11 @@
                     >
                 </div>
 
-                <button type="submit" class="login-button">
-                    ログイン
-                </button>
+               <p id="login-error" class="error-message" role="alert"></p>
+
+            <button type="submit" class="login-button">
+              ログイン
+            </button>
 
             </form>
 
@@ -62,5 +64,6 @@
 
     </main>
 
+    <script type="module" src="js/login.js"></script>
 </body>
 </html>
