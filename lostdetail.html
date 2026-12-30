@@ -45,10 +45,10 @@
 
                 <span class="category-tag">財布・貴重品</span>
 
-                <h3 id="item-name">黒色の財布</h3>
+                <h3 id="item-name">読み込み中...</h3>
 
                 <div class="status-label">
-                    保管中
+                    読み込み中...
                 </div>
 
                 <table class="detail-table">
@@ -59,22 +59,22 @@
 
                     <tr>
                         <th>発見場所</th>
-                        <td id="item-place">学生食堂</td>
+                        <td id="item-place">読み込み中...</td>
                     </tr>
 
                     <tr>
                         <th>発見日</th>
-                        <td id="item-date">2026年11月20日</td>
+                        <td id="item-date">読み込み中...</td>
                     </tr>
 
                     <tr>
                         <th>特徴</th>
-                        <td id="item-feature">黒色、二つ折りの財布</td>
+                        <td id="item-feature">読み込み中...</td>
                     </tr>
 
                     <tr>
-                        <th>保管状況</th>
-                        <td>施設管理室にて保管中</td>
+                        <th>保管場所</th>
+                        <td id="item-storage-location">読み込み中...</td>
                     </tr>
                 </table>
 
@@ -102,6 +102,63 @@
     <footer class="footer">
         <p>© 落とし物管理システム</p>
     </footer>
+    
+<script type="module">
+    import { getLostItemById } from "./js/lostItem.js";
 
+    // URLから落とし物IDを取得
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get("id");
+
+    async function loadLostItem() {
+
+        if (!itemId) {
+            alert("落とし物IDが指定されていません。");
+            location.href = "lostlist.html";
+            return;
+        }
+
+        try {
+            // Supabaseから落とし物の詳細を取得
+            const item = await getLostItemById(itemId);
+
+            // 落とし物情報を画面に表示
+            document.getElementById("item-name").textContent =
+                item.item_name;
+
+            document.getElementById("item-place").textContent =
+                item.found_location;
+
+            document.getElementById("item-date").textContent =
+                item.found_date;
+
+            document.getElementById("item-feature").textContent =
+                item.description || "登録されていません";
+
+            document.getElementById("item-storage-location").textContent =
+                item.storage_location || "登録されていません";
+
+            // 保管状況を表示
+            document.getElementById("item-status").textContent =
+                item.status === "stored" ? "保管中" : "返却済み";
+
+            // 受け取り申請ボタンに実際のIDを設定
+            const applyButton = document.querySelector(".apply-button");
+
+            if (item.status === "stored") {
+                applyButton.href = `application.html?id=${item.item_id}`;
+            } else {
+                applyButton.style.display = "none";
+            }
+
+        } catch (error) {
+            console.error("落とし物詳細取得エラー:", error);
+            alert("落とし物情報を取得できませんでした。");
+        }
+    }
+
+    loadLostItem();
+</script>
+    
 </body>
 </html>
