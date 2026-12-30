@@ -986,26 +986,14 @@ body {
     box-sizing: border-box;
     text-decoration: none;
     text-align: center;
-
-    /* 未ログイン時は落とし物情報を非表示 */
-body.guest .search-area,
-body.guest .items-section {
-    display: none !important;
 }
 
-/* ログイン案内 */
 .login-required {
-    display: none;
     text-align: center;
     padding: 40px 20px;
     margin: 30px auto;
 }
 
-.guest .login-required {
-    display: block;
-}
-
-.login-required p {
-    margin-bottom: 20px;
-}
+.login-required[hidden] {
+    display: none !important;
 }
